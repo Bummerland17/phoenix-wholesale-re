@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phoenix Wholesale Real Estate | Wolfgang Meyer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sand: #f5f0e8;
+      --sand-dark: #e8e0d0;
+      --terracotta: #c4622d;
+      --terracotta-dark: #a8521f;
+      --brown: #2d1a0e;
+      --brown-light: #4a2e1a;
+      --text: #1a1007;
+      --text-muted: #5a3e28;
+      --white: #fff;
+      --radius: 6px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--sand);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--brown);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      color: var(--sand);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--sand-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--brown);
+      color: var(--sand);
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+    }
+
+    .hero-sub {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.2;
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #c8b89a;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.75rem;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.1s;
+      line-height: 1;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--sand);
+      border: 2px solid #5a3e28;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sand);
+    }
+
+    .btn-lg {
+      padding: 1rem 2.25rem;
+      font-size: 1rem;
+    }
+
+    /* SECTION LAYOUT */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--brown);
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* SELLERS SECTION */
+    #sellers {
+      background: var(--white);
+      border-top: 4px solid var(--terracotta);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-card {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .feature-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .honesty-box {
+      background: var(--sand);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .seller-fits {
+      margin-bottom: 2.5rem;
+    }
+
+    .seller-fits h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+    }
+
+    .fits-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .fits-list li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .fits-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .cta-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* BUYERS SECTION */
+    #buyers {
+      background: var(--sand);
+    }
+
+    .buyers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .buyers-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border-top: 3px solid var(--terracotta);
+    }
+
+    .buyers-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .buyers-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ABOUT */
+    #about {
+      background: var(--brown);
+      color: var(--sand);
+    }
+
+    #about h2 {
+      color: var(--sand);
+    }
+
+    #about .section-intro {
+      color: #c8b89a;
+    }
+
+    #about p {
+      font-size: 0.95rem;
+      color: #c8b89a;
+      max-width: 600px;
+      margin-bottom: 1rem;
+    }
+
+    /* COMPLIANCE / FOOTER */
+    footer {
+      background: var(--brown);
+      border-top: 1px solid var(--brown-light);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .compliance-notice {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      font-size: 0.78rem;
+      color: #8a6e58;
+      line-height: 1.7;
+    }
+
+    .compliance-notice strong {
+      color: #a08060;
+    }
+
+    .footer-bottom {
+      font-size: 0.78rem;
+      color: #5a3e28;
+    }
+
+    .footer-bottom a {
+      color: #8a6e58;
+      text-decoration: none;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: var(--terracotta);
+      margin-bottom: 1.5rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav {
+        padding: 0 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      section {
+        padding: 3rem 1rem;
+      }
+
+      .hero {
+        padding: 3.5rem 1rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand">Phoenix Wholesale RE</a>
+    <ul class="nav-links">
+      <li><a href="#sellers">Selling?</a></li>
+      <li><a href="#buyers">Buying?</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-sub">Phoenix &amp; Maricopa County</p>
+    <h1>Off-market real estate deals — for sellers who need speed and buyers who want access.</h1>
+    <p>We connect motivated sellers with cash buyers. Simple, direct, no middlemen.</p>
+    <div class="hero-actions">
+      <a href="#sellers" class="btn btn-primary btn-lg">I need to sell</a>
+      <a href="#buyers" class="btn btn-outline btn-lg">I'm a buyer</a>
+    </div>
+  </header>
+
+  <!-- SELLERS -->
+  <section id="sellers">
+    <div class="container">
+      <span class="section-label">For Sellers</span>
+      <div class="divider"></div>
+      <h2>Need to sell your Phoenix home fast?<br>No repairs. No agents. No fees.</h2>
+      <p class="section-intro">
+        Sometimes you need to sell on your timeline, not the market's. We make a cash offer and close in days — no open houses, no inspections, no commissions.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">⏱</div>
+          <h3>Cash offer in 24 hours</h3>
+          <p>Tell us about your property and we'll come back to you the same day with a no-obligation offer.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📅</div>
+          <h3>Close in 7–14 days</h3>
+          <p>Pick your closing date. We work around your schedule, not the other way around.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🏚</div>
+          <h3>Any condition</h3>
+          <p>Damaged, outdated, occupied, vacant — we buy as-is. You don't lift a paintbrush.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💸</div>
+          <h3>No commissions or fees</h3>
+          <p>No agents involved on our side. What we offer is what you get, minus closing costs.</p>
+        </div>
+      </div>
+
+      <div class="honesty-box">
+        <strong>A straight answer:</strong> We're real estate investors. We buy at a discount in exchange for speed and certainty. If maximising sale price is your priority, a traditional listing might serve you better. We're the right fit when closing fast matters most.
+      </div>
+
+      <div class="seller-fits">
+        <h3>This tends to work well if you're:</h3>
+        <ul class="fits-list">
+          <li>Facing foreclosure or behind on payments</li>
+          <li>Going through a divorce or estate settlement</li>
+          <li>A landlord done with difficult tenants</li>
+          <li>Relocating and can't wait for the market</li>
+          <li>Dealing with a property that needs major work</li>
+          <li>An heir who inherited a home you don't want</li>
+        </ul>
+      </div>
+
+      <div class="cta-block">
+        <a href="mailto:hello@pantrymate.net?subject=Cash%20Offer%20Request" class="btn btn-primary btn-lg">Get your cash offer</a>
+        <span class="cta-note">Email us with the property address and a bit of context.<br>We'll respond within one business day.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUYERS -->
+  <section id="buyers">
+    <div class="container">
+      <span class="section-label">For Buyers</span>
+      <div class="divider"></div>
+      <h2>Phoenix off-market deals —<br>before they hit the MLS.</h2>
+      <p class="section-intro">
+        We work directly with motivated sellers across Maricopa County. When a deal comes together, buyers on our list hear about it first — typically before it's ever listed publicly.
+      </p>
+
+      <div class="buyers-grid">
+        <div class="buyers-card">
+          <h3>Distressed properties</h3>
+          <p>Houses that need work, often priced to reflect that. Ideal for fix-and-flip or long-term rental strategies.</p>
+        </div>
+        <div class="buyers-card">
+          <h3>Motivated sellers</h3>
+          <p>These aren't people testing the market. They need to move fast, which creates room to negotiate.</p>
+        </div>
+        <div class="buyers-card">
+          <h3>Assignment contracts</h3>
+          <p>We assign our purchase contracts to you. You close directly with the seller. Simple, standard wholesale structure.</p>
+        </div>
+        <div class="buyers-card">
+          <h3>Maricopa County focus</h3>
+          <p>Phoenix metro, East Valley, West Valley. We know the market and work it actively.</p>
+        </div>
+      </div>
+
+      <div class="honesty-box">
+        <strong>What to expect:</strong> Deals come up when they come up — not on a fixed schedule. Being on the list means you hear about them early. We don't oversell volume. When we have something worth your time, we'll reach out.
+      </div>
+
+      <div class="cta-block">
+        <a href="mailto:hello@pantrymate.net?subject=Phoenix%20Buyer%20List" class="btn btn-primary btn-lg">Join the buyer list</a>
+        <span class="cta-note">Tell us your target area, price range, and what you're looking for.<br>We'll add you to the list and reach out when deals fit.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <span class="section-label">About</span>
+      <div class="divider"></div>
+      <h2>Who's behind this</h2>
+      <p>
+        I'm Wolfgang Meyer, based in Phoenix. I find off-market properties from sellers who need to move quickly, then connect those properties with cash buyers — hedge funds, iBuyers, and individual investors who know what they're buying.
+      </p>
+      <p>
+        This isn't a big operation with a slick sales team. It's one person doing deals in a market I know well, built on straightforward transactions and honest communication.
+      </p>
+      <p>
+        Questions? Reach me directly at <a href="mailto:hello@pantrymate.net" style="color: var(--terracotta); text-decoration: none;">hello@pantrymate.net</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER / COMPLIANCE -->
+  <footer>
+    <div class="compliance-notice">
+      <strong>Disclosure:</strong> We are real estate investors, not licensed real estate agents or brokers. We do not represent buyers or sellers in a licensed capacity. All offers are made for investment purposes. There are no guaranteed prices — any offer depends on our due diligence and the specific property. We make no representations about market value. Maricopa County, Arizona.
+    </div>
+    <p class="footer-bottom">
+      &copy; 2026 Phoenix Wholesale RE &mdash; Wolfgang Meyer &mdash;
+      <a href="mailto:hello@pantrymate.net">hello@pantrymate.net</a>
+    </p>
+  </footer>
+
+</body>
+</html>
